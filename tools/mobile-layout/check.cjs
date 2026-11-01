@@ -87,6 +87,20 @@ app.whenReady().then(async () => {
         }
         if (height > width) await js(`document.querySelector('.mobile-rotate-hint button')?.click()`);
         if (name.startsWith('gauntlet-')) {
+          if (mobile) {
+            const swipe = await js(`(() => { const p = document.querySelector('.wheel-pool'); if (!p || p.scrollHeight <= p.clientHeight + 2) return null; p.scrollTop = 0; const r = p.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.bottom - 12, distance: Math.min(100, r.height - 24) }; })()`);
+            if (swipe) {
+              await win.webContents.debugger.sendCommand('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: swipe.x, y: swipe.y }] });
+              for (let i = 1; i <= 10; i++) {
+                await win.webContents.debugger.sendCommand('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: swipe.x, y: swipe.y - swipe.distance * i / 10 }] });
+                await new Promise(resolve => setTimeout(resolve, 20));
+              }
+              await win.webContents.debugger.sendCommand('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+              await new Promise(resolve => setTimeout(resolve, 300));
+              if (!await js(`document.querySelector('.wheel-pool').scrollTop > 0`)) throw Error('Wheel pool does not respond to vertical touch swipe');
+              await js(`document.querySelector('.wheel-pool').scrollTop = 0`);
+            }
+          }
           const poolCheck = await js(`(() => { const pool = document.querySelector('.wheel-pool'); const cards = [...pool.children].filter(el => el.tagName === 'BUTTON'); if (!cards.length) return true; const positions = cards.map(el => el.getBoundingClientRect()); const axis = ${mobile} ? 'left' : 'top'; if (Math.max(...positions.map(r=>r[axis]))-Math.min(...positions.map(r=>r[axis]))>1) return false; if (${mobile}) pool.scrollTop = pool.scrollHeight; else pool.scrollLeft = pool.scrollWidth; const last = cards.at(-1).getBoundingClientRect(); const bounds = pool.getBoundingClientRect(); const reached = last.right <= bounds.right+2 && last.left >= bounds.left-2 && last.height >= 44 && (!${mobile} || last.top >= bounds.top-2 && last.bottom <= bounds.bottom+2); pool.scrollLeft = 0; pool.scrollTop = 0; return reached; })()`);
           if (!poolCheck) throw Error('Waiting partners must follow the screen layout and scroll to the last card');
         }

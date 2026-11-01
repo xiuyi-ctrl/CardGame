@@ -5,6 +5,7 @@ import { createInitialState, gameReducer, resolveBattle } from '../src/game/stat
 import { fuseUnit } from '../src/game/state/game';
 import { getNormalSkillPool, getSkillEnhanceMaxLevel } from '../src/game/core/growth';
 import { parseDualSave } from '../src/ui/persistence';
+import { parseEvent } from '../src/ui/battleFx';
 
 function setup(skill = 'punch') {
   const ally = { ...makeUnit('momo', true, 0, false), skills: [skill], passive: undefined, spd: 10 };
@@ -139,8 +140,12 @@ describe('镜影兽与镜影复制', () => {
     let b = setup();
     b = playerEndTurn(playerSkill(b, b.playerUnits[1].uid, 'mirror_speed_up'));
     expect(b.playerUnits[1].spd).toBe(6);
+    expect(parseEvent(b, b.log.find(entry => entry.text.includes('「镜像加速」速度'))!)).toMatchObject({ kind: 'speed', value: 1, targetUid: b.playerUnits[1].uid });
     for (let i = 0; i < 6; i++) b = playerEndTurn(playerSkill(b, b.playerUnits[1].uid, 'mirror_speed_down'));
     expect(b.playerUnits[1].spd).toBe(1); expect(b.playerUnits[1].mirrorSpdDelta).toBe(-4);
+    const slowdownLogs = b.log.filter(entry => entry.text.includes('「镜像减速」速度'));
+    expect(parseEvent(b, slowdownLogs[0])).toMatchObject({ kind: 'speed', value: -1 });
+    expect(parseEvent(b, slowdownLogs.at(-1)!)).toMatchObject({ kind: 'speed', value: 0 });
     const nextBattle = createBattle(b.playerUnits, [{ speciesId: 'momo' }], 2);
     expect(nextBattle.playerUnits[1].spd).toBe(5); expect(nextBattle.playerUnits[1].skillUses?.mirror_copy).toBeUndefined();
     const state = { ...createInitialState(), roster: [makeUnit('mirror_beast', true, 1, false)] };

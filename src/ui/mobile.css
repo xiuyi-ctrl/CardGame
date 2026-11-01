@@ -962,7 +962,7 @@ html.mobile-ui .battle-screen > .hud { padding-right: 52px; }
 .mobile-ui .postbattle-detail:has(.postbattle-curse) .postbattle-detail-body { gap: 1px; }
 .mobile-ui .postbattle-detail-actions:has(.postbattle-purify) button { font-size: 12px; padding: 0; }
 .mobile-ui .wheel-pool-panel { overflow: hidden; }
-.mobile-ui .wheel-pool { display: flex; flex-direction: column; align-self: stretch; overflow-x: hidden; overflow-y: auto; gap: 4px; }
+.mobile-ui .wheel-pool { display: flex; flex-direction: column; align-self: stretch; overflow-x: hidden; overflow-y: auto; touch-action: pan-y; gap: 4px; }
 .mobile-ui .flow-screen .wheel-pool > button { display: grid; grid-template-columns: 32px minmax(0, 1fr); flex: 0 0 auto; min-height: 52px; padding: 3px; gap: 4px; }
 .mobile-ui .wheel-pool > button > .flow-pet { display: block; width: 32px; height: 32px; }
 .mobile-ui .wheel-pool .flow-pet-stats { line-height: 1; gap: 2px; font-size: 12px; }

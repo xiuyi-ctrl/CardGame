@@ -3209,7 +3209,8 @@ function useSkillInner(b: BattleState, actor: Unit, skill: SkillDef, explicitTar
     const current = actorFromId(nb, actor.uid)!;
     const spd = Math.max(1, current.spd + (skill.id === 'mirror_speed_up' ? 1 : -1));
     nb = replaceUnit(nb, { ...current, spd, mirrorSpdDelta: (current.mirrorSpdDelta ?? 0) + spd - current.spd, mirrorOwnSkillUsed: true });
-    nb = pushLog(nb, `${actor.name} 使用「${skill.name}」，强化自身`, sideOf(actor), actor.uid, actor.uid);
+    const delta = spd - current.spd;
+    nb = pushLog(nb, `${actor.name} 的「${skill.name}」速度 ${delta >= 0 ? '+' : ''}${delta}`, sideOf(actor), actor.uid, actor.uid);
     return markActed(nb, actor.uid);
   }
   if (!actor.isPlayer) {

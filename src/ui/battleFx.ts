@@ -152,7 +152,7 @@ const RE_THORN_DEBUFF = /^(.+?) 的「荆棘」反噬，受到 (\d+) 点伤害$/
 const RE_COUNTER = /^(.+?) 的「(.+?)」反击 (.+?) (\d+) 点并降低目标攻击\d+层$/;
 const RE_DEBUFF = /^(.+?) 使用「(.+?)」，(?:([^ ，]+) )?(中毒|灼烧|降低攻击|降低速度|眩晕|时滞)(?: \d+ 层)?$/;
 const RE_BUFF = /^(.+?) 使用「(.+?)」，强化(.+?)(?:，回复 (\d+) 点生命|，获得(?:攻击提升|速度提升) 2 层，持续 2 回合)?$/;
-const RE_SPD_UP = /^(.+?) 的「(.+?)」速度 \+(\d+)$/;
+const RE_SPD_UP = /^(.+?) 的「(.+?)」速度 ([+-]\d+)$/;
 const RE_SUMMON = /^(.+?) 使用「(.+?)」，召唤了(.+?)！$/;
 const RE_CHAIN_LINK = /^(.+?) 使用「(.+?)」！(.+?) 和 (.+?) 被锁链连接$/;
 const RE_FEAR_REACH = /^(.+?) 恐惧达到 (\d+) 层$/;
@@ -1009,8 +1009,8 @@ export function useBattleFx(battle: BattleState | null | undefined) {
             if (targetUid) {
               ++fxSeq; capturedTargetSeq = fxSeq;
               setFx((p) => ({ ...p, [targetUid]: { cls: 'fx-buff', seq: capturedTargetSeq } }));
-              if (!eventImpacts || !Object.keys(eventImpacts).some(uid => eventImpacts![uid].addedStatuses)) setPops((p) => [...p, { id: popId, uid: targetUid, text: `速度 +${ev.value}`, heal: false, buff: true, kind: 'status' }]);
-              setSpdMap((p) => p ? { ...p, [targetUid]: (p[targetUid] ?? 0) + ev.value } : p);
+              if (!eventImpacts || !Object.keys(eventImpacts).some(uid => eventImpacts![uid].addedStatuses)) setPops((p) => [...p, { id: popId, uid: targetUid, text: `速度 ${ev.value >= 0 ? '+' : ''}${ev.value}`, heal: false, buff: true, kind: 'status' }]);
+              setSpdMap((p) => p ? { ...p, [targetUid]: Math.max(1, (p[targetUid] ?? 0) + ev.value) } : p);
               if (ev.value > 0) setPassiveSpdMap((p) => p ? { ...p, [targetUid]: (p[targetUid] ?? 0) + 1 } : p);
             }
           } else if (ev.kind === 'burst') {
