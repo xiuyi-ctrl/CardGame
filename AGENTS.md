@@ -50,7 +50,7 @@
   - 战后奖励 `RewardScreen` 使用像素营地战利品背景；顶部显示地点与金币，右侧石框从 `state.rewards` 绘制两项或三项奖励，金币/食物/治疗使用预览图中的像素图标，主模式普通招募卡使用通用爪印。点击招募后锁定奖励（`pendingRecruitRewardId`），从两位预生成候选（`recruitCandidates`）中确认一位，候选与锁定状态随存档保留；满员仍可招募后进入处理队伍。整张卡片是按钮，悬停/聚焦青绿描边；领取仍派发 `PICK_REWARD`。跳关进入此页时标题显示「跳关奖励」。
   - `RosterScreen` 在 `postBattle` 状态使用 `PostBattleRosterScreen`：独立营地背景、八格存活伙伴肖像及右侧详情，选中只改变查看对象；融合、释放、净化和继续前进沿用原有状态动作，普通队伍管理与满员处理新伙伴界面不变。
 - `electron/`：Electron 主进程/预加载（编译产物到 `dist-electron/`）。
-- `美术素材/`：当前实际使用的 61 个图像文件的集中合集；运行时副本仍位于 `public/` 和 `src/ui/assets/`，修改素材时需同步两处，勿直接改动旧存档使用的图片路径。
+- `美术素材/`：美术交接目录，运行资源位于 `public/` 和 `src/ui/assets/`，历史资源归入 `美术素材/legacy/`。修改素材时同步交接副本，保留旧存档使用的图片路径。分类和清理依据见 [美术素材索引](美术素材/README.md)。
 - `tests/`：vitest 测试（`test.include` 已限定 `tests/**/*.test.ts`，避免误扫 `.agents/skills`）。
 
 ## 核心设计约定

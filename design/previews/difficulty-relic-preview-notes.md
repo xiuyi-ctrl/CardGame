@@ -1,6 +1,6 @@
 # 开局难度与遗物选择界面设计
 
-这两张图片是设计预览，保存在 `design/previews/`；界面已按右图改为一体式无字石框底图 `public/difficulty-relic-ui-skin.png`，遗物图标合集位于 `public/difficulty-relic-icons.png`。先前的纯山口背景留在 `difficulty-relic-background-concept.png`，不再用于运行时。游戏仍在 React/CSS 中实时绘制数值、状态、按钮文字与选择反馈；不改游戏规则或存档。
+这两张图片是设计预览，保存在 `design/previews/`；历史实现曾按右图使用一体式无字石框底图 `美术素材/legacy/difficulty-relic-ui-skin.png`，遗物图标合集位于 `美术素材/legacy/difficulty-relic-icons.png`。先前的纯山口背景留在 `difficulty-relic-background-concept.png`，不再用于运行时。游戏仍在 React/CSS 中实时绘制数值、状态、按钮文字与选择反馈；不改游戏规则或存档。
 
 ## 画面
 

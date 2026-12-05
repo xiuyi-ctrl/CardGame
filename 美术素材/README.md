@@ -1,13 +1,27 @@
 # 游戏美术素材
 
-2026-10-23新增：`buff-icons/burn-brand.png`为灼烧烙印专属64×64透明PNG，运行副本位于`public/buff-icons/burn-brand.png`。电脑／手机战场、状态详情及预加载共用；暗影印记继续使用`shadow-mark.png`。设计与原图、处理记录位于`design/previews/burn-brand-icon-v1/`，不计入下文早期69张素材统计。
+| 位置 | 用途 |
+| --- | --- |
+| `public/` | 游戏通过路径读取的立绘、背景、图标和地区生态图 |
+| `src/ui/assets/` | 由界面代码及样式导入的图片、边框和音效 |
+| 本目录 | 方便查看与交接的素材副本。此目录包含部分运行素材，修改时同步对应副本 |
+| [legacy/](legacy/) | 已退出运行目录的历史版本 |
+| `design/` | 概念图、试稿、透明原稿、64×64 导出及制作记录 |
+| [momo-idle/](momo-idle/) | 迅迅待机动画原稿、逐帧图片、GIF 和质检信息，尚未接入 |
 
-此目录集中保存游戏当前实际使用的 **69 个图像文件**：45 张生物图、战斗背景/底座/迅迅立绘 3 张、战前布阵背景/底座 3 张、开局选择背景与石龛 4 张、难度遗物选择底图与遗物图标合集 2 张、地图背景 4 张及节点石碑 1 张、标题背景和徽记 2 个、商棚背景和商品图标合集 2 个、战后休整背景 1 张、战后奖励背景 1 张，以及可伸缩弹窗石框 1 张。未接入游戏的设计预览仍放在 `design/`，字体及其授权文件仍放在 `src/ui/fonts/`。
+生物当前立绘以 [creature-art.ts](../src/game/data/creature-art.ts) 为准。保留 `/01.png` 等可能被旧存档使用的路径。素材的正式版本可能与设计预览不同。
 
-这里是便于查看与交接的素材合集。游戏运行时仍从 `public/` 和 `src/ui/assets/` 读取对应文件；尤其旧存档可能保存了 `/01.png` 等生物图片路径，因此本次不移动或改写运行时文件。后续修改素材时，需同步更新此目录和运行时对应文件。
+灼烧烙印运行图标为 `public/buff-icons/burn-brand.png`，暗影印记继续使用 `shadow-mark.png`。第五批页面图标和第六批通用图标分别位于 `public/page-special-icons/` 与 `public/ui-symbol-icons/`，设计原稿在 `design/previews/`；通用图标组内包含预留的暂停图标。
 
-`momo-idle/` 为迅迅待机动画制作文件，含原始帧表、透明帧表、逐帧 PNG、GIF 与质检信息；目前未接入游戏运行时，不计入上述已使用素材数量。
+## 本次整理
 
-`page-special-icons/` 为第五批页面专用图标，另含 11 张 128 × 128 透明 PNG：胜利双剑、商店刷新、竞技场三模式、瞭望塔、宝箱结果、强化铁砧和三种造物模板。运行时副本位于 `public/page-special-icons/`，设计原稿与预览位于 `design/previews/page-special-icons-png-v1/`；页面切换预加载同步使用这些 PNG。
+| 类别 | 去向 |
+| --- | --- |
+| 旧战场底图、奖励背景、难度底图和遗物图集 | 保留于 `legacy/`，从 `public/` 移除同内容副本。旧弹窗 HTML 预览改从归档读取战场底图 |
+| 旧弹窗框、布阵空位底座和造物剪影 | 保留于 `legacy/`，从 `public/` 移除同内容副本 |
+| 旧首页底图和徽记、刺刺独立立绘、旧宝箱／铁砧／望远镜 SVG | 保留于 `legacy/`，从 `src/ui/assets/` 移除同内容副本 |
+| 第一版首页终端素材 | 整组移至 [legacy/home-terminal-kit/](legacy/home-terminal-kit/) |
+| 首页终端第二版状态刻度 | 保留 [设计预览副本](../design/previews/home-terminal-kit-v2/status-bars.png) |
+| 已撤回的深色界面、待机动画、曾被替换的生物原稿 | 保留为历史设计，分别存于 `design/previews/night-camp-v1/`、`momo-idle/` 与 `design/creatures/` |
 
-`ui-symbol-icons/` 为第六批通用小图标，包含 16 张 128 × 128 透明 PNG：锁头、无遗物符、四向箭头、关闭、暂停、播放、加号、星芒、两种步骤菱形、提示菱形、警告及错误标记。运行时副本位于 `public/ui-symbol-icons/`，原稿与预览位于 `design/previews/ui-symbol-icons-png-v1/`。15 张已用于现有界面，暂停图预留；全组加入通用预加载。
+归档前检查直接引用、预加载、动态图标路径及预览依赖。按 ID 拼接的资源与仍有兼容用途的文件保留在运行目录。
